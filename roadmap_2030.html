@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three-Year Learning Roadmap — 2030</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark: #042C53;
+    --blue-mid: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-accent: #378ADD;
+    --teal-dark: #04342C;
+    --teal-mid: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-accent: #1D9E75;
+    --amber-dark: #412402;
+    --amber-mid: #854F0B;
+    --amber-light: #FAEEDA;
+    --amber-accent: #EF9F27;
+    --gray-dark: #2C2C2A;
+    --gray-mid: #5F5E5A;
+    --gray-light: #F1EFE8;
+    --gray-rule: #D3D1C7;
+    --ink: #1a1916;
+    --paper: #FAFAF7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--gray-dark);
+    color: #fff;
+    padding: 56px 64px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '2030';
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 260px;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    right: -20px;
+    bottom: -60px;
+    line-height: 1;
+    letter-spacing: -8px;
+    pointer-events: none;
+    user-select: none;
+  }
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amber-accent);
+    margin-bottom: 16px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+  .header-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .header-pill {
+    display: inline-block;
+    margin-top: 28px;
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* ── SCENARIO STRIP ── */
+  .scenario-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--gray-rule);
+  }
+  .scenario-cell {
+    padding: 18px 24px;
+    border-right: 1px solid var(--gray-rule);
+    position: relative;
+  }
+  .scenario-cell:last-child { border-right: none; }
+  .scenario-line {
+    height: 3px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  .s-blue  .scenario-line { background: var(--blue-accent); }
+  .s-teal  .scenario-line { background: var(--teal-accent); }
+  .s-amber .scenario-line { background: var(--amber-accent); }
+  .s-red   .scenario-line { background: #E24B4A; }
+  .scenario-name {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+  .scenario-desc {
+    font-size: 11px;
+    color: var(--gray-mid);
+    line-height: 1.55;
+  }
+  .strip-label {
+    grid-column: 1/-1;
+    padding: 10px 24px;
+    background: var(--gray-dark);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber-accent);
+  }
+
+  /* ── YEAR BLOCKS ── */
+  .years-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .year-col {
+    border-right: 1px solid var(--gray-rule);
+    display: flex;
+    flex-direction: column;
+  }
+  .year-col:last-child { border-right: none; }
+
+  .year-banner {
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .y1 .year-banner { background: var(--blue-dark); }
+  .y2 .year-banner { background: var(--teal-dark); }
+  .y3 .year-banner { background: var(--amber-dark); }
+
+  .year-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.12;
+    position: absolute;
+    right: 16px;
+    bottom: -8px;
+    color: #fff;
+    pointer-events: none;
+  }
+  .year-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.6;
+    color: #fff;
+  }
+  .year-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .year-focus {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ── SECTIONS ── */
+  .year-sections {
+    padding: 20px 20px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--paper);
+  }
+
+  .section-block {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 0.5px solid var(--gray-rule);
+  }
+  .section-head {
+    padding: 8px 14px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .y1 .section-head { background: var(--blue-light); color: var(--blue-dark); }
+  .y2 .section-head { background: var(--teal-light); color: var(--teal-dark); }
+  .y3 .section-head { background: var(--amber-light); color: var(--amber-dark); }
+
+  .section-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .y1 .section-dot { background: var(--blue-accent); }
+  .y2 .section-dot { background: var(--teal-accent); }
+  .y3 .section-dot { background: var(--amber-accent); }
+
+  .section-items {
+    background: #fff;
+  }
+  .item-row {
+    padding: 8px 14px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    border-bottom: 0.5px solid var(--gray-rule);
+    color: var(--ink);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-weight: 300;
+  }
+  .item-row:last-child { border-bottom: none; }
+  .item-row::before {
+    content: '—';
+    color: var(--gray-rule);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 1px;
+  }
+
+  .new-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    padding: 1px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+  }
+  .y1 .new-badge { background: var(--blue-light); color: var(--blue-mid); }
+  .y2 .new-badge { background: var(--teal-light); color: var(--teal-mid); }
+  .y3 .new-badge { background: var(--amber-light); color: var(--amber-mid); }
+
+  .item-content { flex: 1; }
+
+  /* ── ANTIFRAGILITY ROW ── */
+  .antifragile-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-top: 1px solid var(--gray-rule);
+  }
+  .af-cell {
+    padding: 20px 28px;
+    border-right: 1px solid var(--gray-rule);
+  }
+  .af-cell:last-child { border-right: none; }
+  .af-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .af-human  .af-label { color: var(--blue-mid); }
+  .af-augmented .af-label { color: var(--teal-mid); }
+  .af-watch  .af-label { color: #E24B4A; }
+  .af-text {
+    font-size: 12px;
+    color: var(--gray-mid);
+    line-height: 1.6;
+  }
+  .af-examples {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .af-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-weight: 400;
+  }
+  .af-human .af-tag { background: var(--blue-light); color: var(--blue-dark); }
+  .af-augmented .af-tag { background: var(--teal-light); color: var(--teal-dark); }
+  .af-watch .af-tag { background: #FCEBEB; color: #A32D2D; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--gray-dark);
+    padding: 24px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+  .footer-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+  .footer-pill {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .fp { display: flex; align-items: center; gap: 6px; }
+  .fp-dot { width: 7px; height: 7px; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">Revised for the AI era · 2026–2029</div>
+  <div class="header-title">Three-Year Learning<br>Roadmap</div>
+  <div class="header-sub">Preparing for a world where AI orchestration, domain depth, and irreplaceable human judgment determine who thrives — across all four WEF 2030 futures.</div>
+  <div class="header-pill">scenario-resilient · antifragile · lifelong</div>
+</div>
+
+<!-- SCENARIO STRIP -->
+<div class="scenario-strip">
+  <div class="strip-label">WEF 2030 futures — your skills must hold value in all four</div>
+  <div class="scenario-cell s-blue">
+    <div class="scenario-line"></div>
+    <div class="scenario-name">Supercharged progress</div>
+    <div class="scenario-desc">Exponential AI + ready workforce. AI orchestration and responsible governance matter most.</div>
+  </div>
+  <div class="scenario-cell s-teal">
+    <div class="scenario-line"></div>
+    <div class="scenario-name">Co-pilot economy</div>
+    <div class="scenario-desc">Incremental AI + skilled humans. Human judgment + AI tools together win.</div>
+  </div>
+  <div class="scenario-cell s-amber">
+    <div class="scenario-line"></div>
+    <div class="scenario-name">Stalled progress</div>
+    <div class="scenario-desc">Slow AI + skills gaps. Domain depth and human skills become more valuable than tech alone.</div>
+  </div>
+  <div class="scenario-cell s-red">
+    <div class="scenario-line"></div>
+    <div class="scenario-name">Age of displacement</div>
+    <div class="scenario-desc">Fast AI, unprepared workforce. Irreplaceable human + domain skills survive best.</div>
+  </div>
+</div>
+
+<!-- THREE YEAR COLUMNS -->
+<div class="years-grid">
+
+  <!-- YEAR 1 -->
+  <div class="year-col y1">
+    <div class="year-banner">
+      <div class="year-number">1</div>
+      <div class="year-tag">Year One</div>
+      <div class="year-title">Explore &amp;<br>Build Foundations</div>
+      <div class="year-focus">Learn to learn — and learn to use AI as a tool, not just a feature</div>
+    </div>
+    <div class="year-sections">
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Academics</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">Strengthen math, statistics, and basic programming</span></div>
+          <div class="item-row"><span class="item-content">Information literacy: research, source verification, critical thinking</span></div>
+          <div class="item-row"><span class="item-content">Master AI prompting — chain-of-thought, structured outputs, tool use</span><span class="new-badge">upgraded</span></div>
+          <div class="item-row"><span class="item-content">Intro courses in 2–3 areas: AI, cybersecurity, sustainability</span></div>
+          <div class="item-row"><span class="item-content">Foundational AI ethics or responsible AI course</span><span class="new-badge">new</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Projects</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">2–3 small projects: data analysis, simple app, science experiment</span></div>
+          <div class="item-row"><span class="item-content">For each project, ask: what could AI do here by 2027?</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Start a portfolio: GitHub, blog, or Notion</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Skills</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">Join a club or online community — practice teamwork and listening</span></div>
+          <div class="item-row"><span class="item-content">Start a skills audit habit: review what's growing or fading every 6 months</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Practice explaining things simply to non-technical people</span><span class="new-badge">new</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Career Exploration</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">Read WEF, McKinsey, and IMF future-of-work reports</span></div>
+          <div class="item-row"><span class="item-content">Identify 3 roles that excite you — note their human-judgment components</span><span class="new-badge">upgraded</span></div>
+          <div class="item-row"><span class="item-content">Learn the 4 WEF 2030 scenarios; find skills that survive all four</span><span class="new-badge">new</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- YEAR 2 -->
+  <div class="year-col y2">
+    <div class="year-banner">
+      <div class="year-number">2</div>
+      <div class="year-tag">Year Two</div>
+      <div class="year-title">Choose a Lane<br>&amp; Go Deeper</div>
+      <div class="year-focus">Build AI orchestration skills — not just AI literacy</div>
+    </div>
+    <div class="year-sections">
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Academics</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">Pick a primary track: AI/Data, Cloud, Renewable Energy, etc.</span></div>
+          <div class="item-row"><span class="item-content">Add 2–3 advanced subjects: Algorithms, OS, Security</span></div>
+          <div class="item-row"><span class="item-content">AI ethics, bias auditing, or responsible deployment course</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Study how AI is transforming your chosen domain specifically</span><span class="new-badge">new</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Projects &amp; Internships</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">One significant project per semester</span></div>
+          <div class="item-row"><span class="item-content">The feedback loop: build one project for a real customer — friend, non-profit, community</span></div>
+          <div class="item-row"><span class="item-content">Build and deploy an AI agent for a real workflow — orchestrate it, don't just use it</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Secure an internship, freelance gig, or mentorship</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Skills</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">Contribute to open-source or join competitions: Kaggle, Hackathons</span></div>
+          <div class="item-row"><span class="item-content">Write short explainers or record mini-lessons on your findings</span></div>
+          <div class="item-row"><span class="item-content">Practice negotiation, cross-cultural collaboration, and giving feedback</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Learn to lead a team where some "members" are AI tools</span><span class="new-badge">new</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Antifragility Check</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">For every skill, label it: human-only, AI-augmented, or AI-replaceable</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Consciously invest more in human-only and AI-augmented skills</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Re-run your skills audit — compare to 6 months ago</span><span class="new-badge">new</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- YEAR 3 -->
+  <div class="year-col y3">
+    <div class="year-banner">
+      <div class="year-number">3</div>
+      <div class="year-tag">Year Three</div>
+      <div class="year-title">Specialize<br>&amp; Signal</div>
+      <div class="year-focus">Become a cross-functional expert, not just a specialist</div>
+    </div>
+    <div class="year-sections">
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Academics</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">Specialized courses plus domain electives: Finance for AI, Public Health for Data</span></div>
+          <div class="item-row"><span class="item-content">AI governance, policy, or societal impact course</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Align further study (Master's/Research) with fields that combine human + AI</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Capstone</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">Build a capstone that integrates tech + domain + soft skills</span></div>
+          <div class="item-row"><span class="item-content">User validation: beta-test with people in the specific field</span></div>
+          <div class="item-row"><span class="item-content">Include a responsible AI component — bias check, explainability, or ethics review</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Document what AI did vs. what you did — this is your signal to employers</span><span class="new-badge">new</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Market Readiness</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">Targeted CV and portfolio aligned with 2–3 specific job roles</span></div>
+          <div class="item-row"><span class="item-content">Practice interviews and case studies</span></div>
+          <div class="item-row"><span class="item-content">Frame yourself as an AI orchestrator, not just an AI user</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Highlight domain + human judgment skills alongside technical ones</span><span class="new-badge">new</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><span class="section-dot"></span>Post-Year 3 System</div>
+        <div class="section-items">
+          <div class="item-row"><span class="item-content">Skills audit every 6 months — compare against latest WEF/McKinsey reports</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">One new skill per quarter, forever — a rule, not a goal</span><span class="new-badge">new</span></div>
+          <div class="item-row"><span class="item-content">Treat learning as infrastructure, not a phase that ends at graduation</span><span class="new-badge">new</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ANTIFRAGILITY ROW -->
+<div class="antifragile-row">
+  <div class="af-cell af-human">
+    <div class="af-label">Human-only skills — invest heavily</div>
+    <div class="af-text">Capabilities AI cannot replicate regardless of which 2030 scenario arrives.</div>
+    <div class="af-examples">
+      <span class="af-tag">Ethical judgment</span>
+      <span class="af-tag">Emotional intelligence</span>
+      <span class="af-tag">Negotiation</span>
+      <span class="af-tag">Cross-cultural fluency</span>
+      <span class="af-tag">Creative vision</span>
+      <span class="af-tag">Domain intuition</span>
+    </div>
+  </div>
+  <div class="af-cell af-augmented">
+    <div class="af-label">AI-augmented skills — build &amp; stay ahead</div>
+    <div class="af-text">Your value multiplies when combined with AI tools. These grow rarer as AI improves.</div>
+    <div class="af-examples">
+      <span class="af-tag">AI orchestration</span>
+      <span class="af-tag">Prompt engineering</span>
+      <span class="af-tag">Data interpretation</span>
+      <span class="af-tag">System design</span>
+      <span class="af-tag">Research synthesis</span>
+    </div>
+  </div>
+  <div class="af-cell af-watch">
+    <div class="af-label">Watch &amp; adapt — may erode by 2030</div>
+    <div class="af-text">Routine, rule-based, or narrowly technical tasks. Monitor and pivot early.</div>
+    <div class="af-examples">
+      <span class="af-tag">Basic coding</span>
+      <span class="af-tag">Data entry</span>
+      <span class="af-tag">Routine reporting</span>
+      <span class="af-tag">Template writing</span>
+      <span class="af-tag">Manual QA</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">Three-Year Learning Roadmap · Revised for 2030</div>
+  <div class="footer-pill">
+    <div class="fp"><div class="fp-dot" style="background:var(--blue-accent)"></div><span style="color:rgba(255,255,255,0.3);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;">Year 1</span></div>
+    <div class="fp"><div class="fp-dot" style="background:var(--teal-accent)"></div><span style="color:rgba(255,255,255,0.3);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;">Year 2</span></div>
+    <div class="fp"><div class="fp-dot" style="background:var(--amber-accent)"></div><span style="color:rgba(255,255,255,0.3);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;">Year 3</span></div>
+  </div>
+  <div class="footer-right">Sources: WEF · McKinsey · IMF · JFF</div>
+</div>
+
+</body>
+</html>
